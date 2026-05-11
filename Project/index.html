@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskyToon</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- =========================
+       SIDEBAR
+  ========================== -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-icon">🎯</div>
+      <h1>TaskyToon</h1>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+
+      <button class="nav-btn active" data-view="dashboard">
+        📊 Dashboard
+      </button>
+
+      <button class="nav-btn" data-view="board">
+        🗂 Boards
+      </button>
+
+      <button class="nav-btn" data-view="notifications">
+        🔔 Notifications
+      </button>
+
+      <button class="nav-btn" data-view="members">
+        👥 Team
+      </button>
+
+    </nav>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Boards -->
+    <div class="boards-section">
+
+      <div class="section-title">
+        BOARDS
+      </div>
+
+      <div id="boards-list">
+
+        <button class="board-btn active">
+          🚀 Product Launch
+        </button>
+
+        <button class="board-btn">
+          🎨 Design System
+        </button>
+
+      </div>
+
+      <button class="new-board-btn">
+        + New Board
+      </button>
+
+    </div>
+
+    <!-- User Profile -->
+    <div class="user-profile">
+
+      <div class="avatar">
+        AK
+      </div>
+
+      <div class="user-info">
+        <h4>Alex Kim</h4>
+        <p>Admin</p>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+  <main class="main-content">
+
+    <!-- =========================
+         TOPBAR
+    ========================== -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <h2 id="page-title">
+          🚀 Product Launch
+        </h2>
+      </div>
+
+      <div class="topbar-right">
+
+        <!-- Search -->
+        <div class="search-box">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="🔍 Search tasks..."
+          />
+        </div>
+
+        <!-- Notification -->
+        <button class="notif-btn">
+          🔔 <span id="notif-count">2</span>
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- =========================
+         DASHBOARD VIEW
+    ========================== -->
+    <section id="dashboard-view" class="view-section hidden">
+
+      <!-- Stats -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-number">8</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-number">2</div>
+          <div class="stat-label">Completed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-number">2</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-number">1</div>
+          <div class="stat-label">Overdue</div>
+        </div>
+
+      </div>
+
+      <!-- Charts -->
+      <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+          <h3>📊 Tasks by Priority</h3>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Low</span>
+              <span>2</span>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill low"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="dashboard-card">
+          <h3>📈 Tasks by Status</h3>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Done</span>
+              <span>2</span>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill done"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         BOARD VIEW
+    ========================== -->
+    <section id="board-view" class="view-section">
+
+      <div class="kanban-board">
+
+        <!-- TO DO -->
+        <div class="kanban-column">
+
+          <div class="column-header blue">
+            <div class="column-title">
+              <span class="dot"></span>
+              <h3>To Do</h3>
+              <span class="task-count">2</span>
+            </div>
+
+            <button class="add-task-btn">
+              +
+            </button>
+          </div>
+
+          <div class="task-list">
+
+            <!-- Task Card -->
+            <div class="task-card" draggable="true">
+
+              <div class="task-labels">
+                <span class="label backend">Backend</span>
+                <span class="priority high">HIGH</span>
+              </div>
+
+              <h4 class="task-title">
+                Set up CI/CD pipeline
+              </h4>
+
+              <div class="task-progress">
+
+                <div class="progress-text">
+                  1/3 subtasks
+                </div>
+
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+
+              </div>
+
+              <div class="task-footer">
+
+                <div class="task-users">
+
+                  <div class="mini-avatar">
+                    AK
+                  </div>
+
+                  <div class="mini-avatar">
+                    JL
+                  </div>
+
+                </div>
+
+                <div class="due-date">
+                  📅 2025-06-10
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Task Card -->
+            <div class="task-card" draggable="true">
+
+              <div class="task-labels">
+                <span class="label feature">Feature</span>
+                <span class="priority medium">MEDIUM</span>
+              </div>
+
+              <h4 class="task-title">
+                Write onboarding docs
+              </h4>
+
+              <div class="task-footer">
+
+                <div class="task-users">
+                  <div class="mini-avatar">
+                    SR
+                  </div>
+                </div>
+
+                <div class="due-date">
+                  📅 2025-06-15
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- IN PROGRESS -->
+        <div class="kanban-column">
+
+          <div class="column-header orange">
+            <div class="column-title">
+              <span class="dot"></span>
+              <h3>In Progress</h3>
+              <span class="task-count">1</span>
+            </div>
+
+            <button class="add-task-btn">
+              +
+            </button>
+          </div>
+
+          <div class="task-list">
+
+            <div class="task-card" draggable="true">
+
+              <div class="task-labels">
+                <span class="label design">Design</span>
+                <span class="priority medium">MEDIUM</span>
+              </div>
+
+              <h4 class="task-title">
+                Implement dark mode
+              </h4>
+
+              <div class="task-progress">
+
+                <div class="progress-text">
+                  1/2 subtasks
+                </div>
+
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- REVIEW -->
+        <div class="kanban-column">
+
+          <div class="column-header pink">
+            <div class="column-title">
+              <span class="dot"></span>
+              <h3>Review</h3>
+              <span class="task-count">1</span>
+            </div>
+
+            <button class="add-task-btn">
+              +
+            </button>
+          </div>
+
+          <div class="task-list">
+
+            <div class="task-card" draggable="true">
+
+              <div class="task-labels">
+                <span class="label bug">Bug</span>
+                <span class="priority urgent">URGENT</span>
+              </div>
+
+              <h4 class="task-title">
+                Fix login page bug
+              </h4>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- DONE -->
+        <div class="kanban-column">
+
+          <div class="column-header green">
+            <div class="column-title">
+              <span class="dot"></span>
+              <h3>Done</h3>
+              <span class="task-count">1</span>
+            </div>
+
+            <button class="add-task-btn">
+              +
+            </button>
+          </div>
+
+          <div class="task-list">
+
+            <div class="task-card" draggable="true">
+
+              <div class="task-labels">
+                <span class="label feature">Feature</span>
+                <span class="priority high">HIGH</span>
+              </div>
+
+              <h4 class="task-title">
+                Launch landing page
+              </h4>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         NOTIFICATIONS VIEW
+    ========================== -->
+    <section id="notifications-view" class="view-section hidden">
+
+      <div class="notifications-container">
+
+        <div class="notification-card unread">
+
+          <div class="notif-icon">
+            📬
+          </div>
+
+          <div class="notif-content">
+            <h4>Alex assigned you to 'Fix login page bug'</h4>
+            <p>2025-06-02 09:00</p>
+          </div>
+
+        </div>
+
+        <div class="notification-card">
+
+          <div class="notif-icon">
+            📩
+          </div>
+
+          <div class="notif-content">
+            <h4>Task completed successfully 🎉</h4>
+            <p>2025-05-30 16:05</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         MEMBERS VIEW
+    ========================== -->
+    <section id="members-view" class="view-section hidden">
+
+      <div class="members-grid">
+
+        <div class="member-card">
+
+          <div class="large-avatar">
+            AK
+          </div>
+
+          <h3>Alex Kim</h3>
+
+          <span class="member-role">
+            Admin
+          </span>
+
+          <div class="member-progress">
+
+            <div class="progress-header">
+              <span>Tasks</span>
+              <span>3/5</span>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================
+       TASK MODAL
+  ========================== -->
+  <div class="modal hidden" id="task-modal">
+
+    <div class="modal-overlay"></div>
+
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+
+        <h2>
+          Set up CI/CD pipeline
+        </h2>
+
+        <button class="close-modal">
+          ✕
+        </button>
+
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+
+        <!-- Description -->
+        <div class="modal-section">
+
+          <h3>Description</h3>
+
+          <p>
+            Configure GitHub Actions for automated deployment.
+          </p>
+
+        </div>
+
+        <!-- Subtasks -->
+        <div class="modal-section">
+
+          <h3>🧩 Subtasks</h3>
+
+          <div class="subtask-list">
+
+            <div class="subtask-item">
+
+              <input type="checkbox" checked>
+
+              <span>
+                Write test scripts
+              </span>
+
+            </div>
+
+            <div class="subtask-item">
+
+              <input type="checkbox">
+
+              <span>
+                Configure Docker
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Checklist -->
+        <div class="modal-section">
+
+          <h3>✅ Checklist</h3>
+
+          <div class="checklist-item">
+
+            <input type="checkbox">
+
+            <span>
+              Testing framework
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- Comments -->
+        <div class="modal-section">
+
+          <h3>💬 Comments</h3>
+
+          <div class="comment-box">
+
+            <div class="comment-avatar">
+              JL
+            </div>
+
+            <div class="comment-content">
+
+              <h4>
+                Jordan Lee
+              </h4>
+
+              <p>
+                Started working on GitHub Actions yesterday.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+
+</body>
+</html>
